@@ -1,3 +1,8 @@
+# OpenBench builds with a target-less `make -j EXE=... CXX=g++`: embed the bundled net, and build
+# akimbo's own AVX2 release binary (`make release`), the one an AVX2 machine like CCRL's i7-4770K runs.
+EVALFILE ?= resources/net.bin
+export EVALFILE
+
 EXE = akimbo
 
 ifeq ($(OS),Windows_NT)
@@ -11,7 +16,7 @@ else
 endif
 
 rule:
-	cargo rustc --release -- -C target-cpu=native --emit link=$(NAME)
+	cargo rustc --release -- -C target-cpu=x86-64-v2 -C target-feature=+avx2 --emit link=$(NAME)
 
 datagen:
 	cargo rustc --release --features=datagen -- -C target-cpu=native --emit link=$(NAME)
